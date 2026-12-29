@@ -106,10 +106,9 @@
         form.hidden    = true;
         success.hidden = false;
         success.setAttribute('aria-live', 'polite');
-        // Meta Pixel: count a Lead only after the form has been sent
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Lead', { content_name: 'Waitlist' });
-        }
+        // Google Tag Manager: count a lead only after the form has been sent
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'waitlist_lead' });
       })
       .catch(function (err) {
         console.error('Submission error:', err);
@@ -127,11 +126,10 @@
       });
   });
 
-  // Meta Pixel: FormStart, once, when a visitor starts the form (hot audience)
+  // Google Tag Manager: once, when a visitor starts the form (hot audience)
   form.addEventListener('input', function () {
-    if (typeof window.fbq === 'function') {
-      window.fbq('trackCustom', 'FormStart');
-    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'waitlist_form_start' });
   }, { once: true });
 
   // Strip leading @ as user types in IG field
