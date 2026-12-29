@@ -106,6 +106,10 @@
         form.hidden    = true;
         success.hidden = false;
         success.setAttribute('aria-live', 'polite');
+        // Meta Pixel: count a Lead only after the form has been sent
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead', { content_name: 'Waitlist' });
+        }
       })
       .catch(function (err) {
         console.error('Submission error:', err);
@@ -122,6 +126,13 @@
         }
       });
   });
+
+  // Meta Pixel: FormStart, once, when a visitor starts the form (hot audience)
+  form.addEventListener('input', function () {
+    if (typeof window.fbq === 'function') {
+      window.fbq('trackCustom', 'FormStart');
+    }
+  }, { once: true });
 
   // Strip leading @ as user types in IG field
   igInput.addEventListener('input', function () {

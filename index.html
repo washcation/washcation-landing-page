@@ -98,8 +98,23 @@
       line-height: 1.45;
     }
   </style>
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '4723908004560727');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel -->
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4723908004560727&ev=PageView&noscript=1" /></noscript>
 
   <!-- ========== NAVBAR ========== -->
   <header class="navbar">
@@ -206,14 +221,16 @@
             <!-- Privacy policy expandable -->
             <div class="privacy-policy" id="privacyPolicy" hidden>
               <h4 class="privacy-policy__title">Privacy Policy</h4>
-              <p>Washcation Laundry collects your name, Instagram username, and preferred scent (if provided) solely to notify you when our service launches in Kuta Mandalika, Lombok.</p>
+              <p>Washcation Laundry collects your name, Instagram username, and preferred scent (if provided) to notify you when our service launches in Kuta Mandalika, Lombok. This is a pre-launch market test and the business is not operating yet.</p>
               <ul>
                 <li><strong>What we collect:</strong> Full name, Instagram username, and preferred scent (optional).</li>
                 <li><strong>How we use it:</strong> To send you a one-time launch notification via Instagram direct message. Your scent preference may be referenced when you place your first order.</li>
-                <li><strong>We will not:</strong> sell, share, or use your data for any other purpose.</li>
+                <li><strong>We will not:</strong> sell your data, or share the details you enter in this form with advertisers.</li>
+                <li><strong>Cookies and Meta Pixel:</strong> This site uses the Meta Pixel to measure visits and sign-ups from our Facebook and Instagram ads.</li>
                 <li><strong>Retention:</strong> Your data is deleted within 30 days after our official launch.</li>
-                <li><strong>Your rights:</strong> You may request removal at any time by messaging us on Instagram.</li>
+                <li><strong>Your rights:</strong> You may request access or removal at any time by messaging us on Instagram.</li>
               </ul>
+              <p style="margin:.75rem 0 0">We handle your data in line with the General Data Protection Regulation (GDPR). <a href="privacy.html" target="_blank" rel="noopener" class="privacy-link">Read the full Privacy Policy</a></p>
             </div>
 
             <button type="submit" class="btn btn--honey btn--full">Join Early Access</button>
@@ -492,7 +509,8 @@
   <footer class="footer">
     <div class="container footer__inner">
       <img src="Favicon %26 Logo/Logo.png" alt="Washcation Laundry" class="footer__logo" />
-      <p class="footer__copy">© 2026 Washcation Laundry · Kuta Mandalika, Lombok · Pre-launch</p>
+      <p class="footer__copy">© 2026 Washcation Laundry. All rights reserved. · Kuta Mandalika, Lombok · Pre-launch</p>
+      <p class="footer__copy"><a href="privacy.html" style="color:rgba(245,240,230,.8);text-decoration:underline;text-underline-offset:3px">Privacy Policy</a></p>
       <p class="footer__tagline"><em>Travel more. Wash less.</em></p>
     </div>
   </footer>
